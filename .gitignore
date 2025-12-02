@@ -1,0 +1,72 @@
+# ----------------------------------------
+# Archivos de entorno
+# ----------------------------------------
+.env
+.env.*
+!.env.example
+
+# ----------------------------------------
+# Logs y cachés
+# ----------------------------------------
+*.log
+phpunit.result.cache
+.phpunit.result.cache
+/.phpunit.cache
+npm-debug.log
+yarn-error.log
+
+# ----------------------------------------
+# Dependencias
+# ----------------------------------------
+/vendor
+/node_modules
+
+# ----------------------------------------
+# Build Frontend (Vite)
+# ----------------------------------------
+/public/build
+/public/hot
+
+# ----------------------------------------
+# Storage (excepto lo necesario)
+# ----------------------------------------
+/storage/app/*
+!/storage/app/public
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/logs/*
+/bootstrap/cache/*
+/public/storage
+
+# Claves
+/storage/*.key
+
+# ----------------------------------------
+# Uploads y archivos generados
+# ----------------------------------------
+/public/uploads/*
+/public/images/*
+
+# ----------------------------------------
+# MoonShine
+# ----------------------------------------
+# (MoonShine no tiene carpeta propia que deba ignorarse)
+
+# ----------------------------------------
+# IDE / Sistema operativo
+# ----------------------------------------
+.DS_Store
+Thumbs.db
+/.vscode
+/.idea
+/.fleet
+/.zed
+
+auth.json
+.phpactor.json
+
+# ----------------------------------------
+# Homestead (si aplica)
+# ----------------------------------------
+Homestead.yaml
+Homestead.json
