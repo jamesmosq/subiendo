@@ -11,15 +11,24 @@ class AdminUserSeeder extends Seeder
     public function run(): void
     {
         // 1. Crear el rol Admin (si no existe)
-        $roleId = DB::table('moonshine_user_roles')->firstOrCreate(
-            ['name' => 'Admin'],
-            ['created_at' => now(), 'updated_at' => now()]
-        )->id;
+        $roleExists = DB::table('moonshine_user_roles')->where('name', 'Admin')->first();
 
-        // 2. Crear el usuario admin
-        DB::table('moonshine_users')->updateOrInsert(
-            ['id' => 1],
-            [
+        if (!$roleExists) {
+            $roleId = DB::table('moonshine_user_roles')->insertGetId([
+                'name' => 'Admin',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        } else {
+            $roleId = $roleExists->id;
+        }
+
+        // 2. Crear el usuario admin (si no existe)
+        $userExists = DB::table('moonshine_users')->where('id', 1)->first();
+
+        if (!$userExists) {
+            DB::table('moonshine_users')->insert([
+                'id' => 1,
                 'moonshine_user_role_id' => $roleId,
                 'name' => 'Admin',
                 'email' => 'admin@gmail.com',
@@ -28,7 +37,7 @@ class AdminUserSeeder extends Seeder
                 'remember_token' => null,
                 'created_at' => now(),
                 'updated_at' => now(),
-            ]
-        );
+            ]);
+        }
     }
 }
